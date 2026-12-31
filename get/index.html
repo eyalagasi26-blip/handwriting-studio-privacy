@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handwriting Studio, הורדה</title>
+<meta name="description" content="הופכים טקסט לכתב היד שלכם. בחינם, לאנדרואיד ולאייפון.">
+<meta property="og:title" content="Handwriting Studio">
+<meta property="og:description" content="הופכים טקסט לכתב היד שלכם. בחינם, לאנדרואיד ולאייפון.">
+<meta property="og:image" content="https://eyalagasi26-blip.github.io/handwriting-studio-privacy/get/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 20px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 35%,#8472fa,#4a37c0);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+img{width:104px;border-radius:26px;box-shadow:0 12px 34px #0005}
+h1{font-size:1.7rem}p{font-size:1.1rem;opacity:.92}
+a{display:block;width:100%;max-width:340px;padding:17px;border-radius:16px;background:#fff;color:#33229a;font-size:1.15rem;font-weight:700;text-decoration:none}
+a:focus-visible{outline:4px solid #ffe14d}
+</style>
+</head>
+<body>
+<img src="icon.png" alt="">
+<h1 dir="ltr">Handwriting Studio</h1>
+<p>הופכים טקסט לכתב היד שלכם. בחינם.</p>
+<a id="ios" href="https://apps.apple.com/app/id6849328846">הורדה לאייפון ולאייפד</a>
+<a id="android" href="https://play.google.com/store/apps/details?id=com.eyalagasi.handwritingstudio">הורדה לאנדרואיד</a>
+<script>
+// Opens the right store for the phone. The buttons stay for computers and for browsers that stop the jump.
+// ?s=story / ?s=tiktok ... tells Google Play where the visitor came from. Nothing is saved on this page.
+(function () {
+  var s = (/[?&]s=([a-z0-9_-]{1,30})(?:&|$)/i.exec(location.search) || [])[1] || 'link';
+  var android = document.getElementById('android'), ios = document.getElementById('ios'), ua = navigator.userAgent;
+  android.href += '&referrer=' + encodeURIComponent('utm_source=' + s + '&utm_campaign=get');
+  var isApple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var to = isApple ? ios.href : /Android/i.test(ua) ? android.href : '';
+  if (to) location.replace(to);
+})();
+</script>
+</body>
+</html>
